@@ -1,0 +1,6 @@
+<!DOCTYPE html><style>body{margin:0}canvas{width:100vw;height:100vh;display:block}</style><canvas id=view></canvas><script type=module>
+import * as T from '../lib/three.module.min.js'; import * as G from '../js/gfx.js'; import * as C from '../js/cast.js'; import * as L from '../js/land.js';
+const q=new URLSearchParams(location.search), s=+q.get('s')||0; const t0=performance.now(); L.finish(); G.setTime(+(q.get('t')||0)); const f=new C.Friend('fox'); f.root.position.set(L.cx(s),L.ground(L.cx(s),s),-s); f.root.rotation.y=Math.PI; f.pose.crouch=.5; G.scene.add(f.group); for(let i=0;i<40;i++)f.update(.016,11);
+for(const p of L.posts) if(p.s<s+10||s>600)p.lit=p.on=1;
+G.camera.position.set(L.cx(s),L.base(s)+(+q.get('up')||3.4),-s+7.6);G.camera.lookAt(L.cx(s+14),L.base(s)+(+q.get('aim')||.2),-s-14);G.camera.updateMatrixWorld();G.aimSun(L.cx(s),L.base(s),-s-16,40); G.U.uTime.value=3; L.showLand(s,.01);G.pickLamps(L.cx(s),L.base(s),-s-6);G.draw();console.log(performance.now()-t0,JSON.stringify(G.renderer.info.render));window.ok=1;
+</script>

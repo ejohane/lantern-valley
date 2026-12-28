@@ -1,0 +1,8 @@
+<!DOCTYPE html><style>body{margin:0}canvas{width:100vw;height:100vh;display:block}</style><canvas id=view></canvas><script type=module>
+import * as T from '../lib/three.module.min.js'; import * as G from '../js/gfx.js'; import * as C from '../js/cast.js'; import * as L from '../js/land.js'; import * as H from '../js/home.js'; import * as X from '../js/things.js';
+const q=new URLSearchParams(location.search); const t0=performance.now(); L.finish(); G.setTime(3); for(const p of L.posts)p.lit=p.on=1;
+const cast=['fox','bunny'].map(w=>{const f=new C.Friend(w,{skis:false});const [x,z]=H.SEATS[w];const[a,b]=L.spot(x,-z);f.root.position.set(a,L.ground(a,-b),b);f.root.rotation.y=Math.PI;G.scene.add(f.group);for(let i=0;i<40;i++)f.update(.016,.6);return f;}); const d=new C.Dragon();const[a,b]=L.spot(3.3,11.5);d.group.position.set(a,L.HOME.y+2.6,b);d.group.rotation.y=Math.PI+.4;G.scene.add(d.group);d.update(.1);
+const n=+(q.get('n')||0); const st={rows:n?3:0,gifts:n?['star','owl','sled','bell']:[],quick:true}; for(let i=0;i<(n?300:60);i++){G.U.uTime.value+=.03;H.showHome(.05,true,st);X.air(.05);}
+const v=H.hubView(0); G.camera.position.copy(v.from);G.camera.lookAt(v.at);G.camera.updateMatrixWorld(); G.aimSun(L.HOME.x,L.HOME.y,L.HOME.z+22,34);
+G.draw(); G.pickLamps(0,-999,0); H.showHome(.01,true,st);L.showLand(L.END+40,.01,300,60);const e=new T.Vector3();d.lamp.getWorldPosition(e);G.glow(e.x,e.y,e.z,3,'#ffb95e',.5);G.lamp(e.x,e.y,e.z,6,'#ffb050',2); G.pickLamps(L.HOME.x,L.HOME.y+1,L.HOME.z+17);G.look.focus=.8;G.draw();console.log(performance.now()-t0,JSON.stringify(G.renderer.info.render));window.ok=1;
+</script>
